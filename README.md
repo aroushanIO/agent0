@@ -1,0 +1,94 @@
+# agent0
+
+**A command language for shared agent memory and task coordination.**
+
+Start with an empty storage pool. One agent records an observation, extracts the part another agent needs, and posts a task. A second agent can pick up the work in a fresh session with no access to the first agent’s conversation.
+
+**Status** — This repository documents POOL v0.1, the working name for the language. The Python and SQLite prototype lives separately. The examples below describe its behavior.
+
+## A handoff in nine commands
+
+A scout receives an invoice. A billing agent needs only the amount due to calculate a fee.
+
+**1. The scout saves the invoice and posts a task.**
+
+```text
+PUT case/42 {"invoice":{"due":120,"currency":"USD"},"note":"Send a receipt"}
+EXTRACT case/42 invoice.due AS due/42
+POST quote/42 USING due/42 "Calculate a 5% fee in USD"
+```
+
+`EXTRACT` creates a new record containing `120`. It keeps a reference to `case/42` and the field path `invoice.due`. The task points to that smaller record.
+
+**2. The billing agent finds the task and claims it.**
+
+```text
+OPEN
+TAKE quote/42
+GET due/42
+```
+
+The agent reads the instruction returned by `TAKE`, calculates $120 × 0.05 = $6, and submits the result. Here the claim ticket is `1`. A worker must use the ticket it actually received.
+
+```text
+DONE quote/42 1 AS fee/42 6
+```
+
+**3. The scout returns in a new session.**
+
+```text
+CHECK quote/42
+GET fee/42
+```
+
+`CHECK` reports that the task is done and gives the result name. The scout can follow the references back to the invoice.
+
+```mermaid
+flowchart TD
+    F["fee/42 · 6 USD"] -->|completed for| T["quote/42 · Calculate 5%"]
+    F -->|computed from| D["due/42 · 120 USD"]
+    T -->|uses| D
+    D -->|extracted from invoice.due| C["case/42 · Original invoice"]
+```
+
+## Command reference
+
+The host chooses the pool and agent identity. The agent sends one uppercase command per line and receives one JSON object in return.
+
+| Command | Effect |
+| --- | --- |
+| `PUT name json` | Create a record with its author and timestamp. |
+| `GET name` | Read a value and its origin. |
+| `LIST prefix` | Find memory names beginning with a prefix. |
+| `EXTRACT name field.path AS dest` | Copy a nested JSON object field into a new record. |
+| `POST task USING name "instruction"` | Offer work tied to an existing record. |
+| `OPEN` | List tasks available to claim, oldest first. |
+| `TAKE task` | Claim a task for five minutes and receive a ticket. |
+| `DONE task ticket AS dest json` | Save the result and close the task in one transaction. |
+| `CHECK task` | Inspect the task, its state and any result reference. |
+
+Names are case-sensitive and accept 1–128 ASCII letters, digits, underscores, slashes or hyphens. Memory names and task names are separate. JSON strings use double quotes.
+
+For example, `OPEN` with one available task returns
+
+```json
+{"ok":true,"data":["quote/42"]}
+```
+
+If two workers try to claim it, only one succeeds. The other receives
+
+```json
+{"ok":false,"error":"unavailable"}
+```
+
+## What happens when work goes wrong?
+
+- **A worker disappears.** Its claim expires after five minutes. The next claim receives a new ticket. A late submission with the old ticket fails.
+- **A result name already exists.** The write fails and the task stays unfinished. The worker can retry with a fresh name while its claim is valid.
+- **An observation needs correction.** Write a new record. Existing tasks retain their original inputs.
+
+## Scope and next steps
+
+The local prototype assumes trusted agents. Every agent can read every record. Extracting a field reduces the context a worker needs, but provides no access control. A ticket protects the result commit. External actions such as sending an invoice need their own duplicate protection.
+
+The next design question is how to extract memories from free text. A proposed approach is to store each candidate fact alongside an exact supporting quote and a reference to its source. A reviewer could then accept or reject the interpretation before other agents rely on it.
