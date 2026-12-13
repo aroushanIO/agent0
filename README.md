@@ -4,7 +4,44 @@
 
 Start with an empty storage pool. One agent records an observation, extracts the part another agent needs, and posts a task. A second agent can pick up the work in a fresh session with no access to the first agent’s conversation.
 
-**Status** — This repository documents POOL v0.1, the working name for the language. The Python and SQLite prototype lives separately. The examples below describe its behavior.
+## Run the experiment
+
+Use Python 3.10+ from the repository root. The offline runs use the standard library.
+
+```sh
+python3 lab.py baseline
+python3 -m unittest -v
+python3 demo.py
+```
+
+The baseline prints a temporary directory containing the SQLite pool and JSONL event log. The tests include a replay of the [nine commands from two Gemini chats](gemini-run.json). The demo runs the invoice example below.
+
+### First live run
+
+Only the planner received a fictional $5,000 vegetarian meal pilot brief. The worker discovered the task with `OPEN` and obtained the inputs through `GET assumptions`. A facilitator relayed commands from two separate Gemini browser chats to the interpreter and returned each chat’s own responses. The planner retrieved the worker’s result and saved `plan/final`. All nine commands succeeded. This single run tests the handoff, with no claim about model reliability or cost savings.
+
+| Check | Calculation | Worker result |
+| --- | --- | --- |
+| Meals funded before sales | (5000 − 1400 − 600) / 5 | 600 |
+| Break-even at $4 contribution per meal | 2000 / (9 − 5) | 500 meals |
+| Profit if all 600 sell | 600 × 4 − 2000 | $400 |
+
+The break-even figure assumes meals are made as sold. Preparing all 600 in advance would require selling 556 at $9 to recover the entire $5,000.
+
+### Repeat with two chats
+
+Run each command in a separate terminal from the same directory. Use a fresh folder for each run.
+
+```sh
+python3 lab.py planner --folder run01
+python3 lab.py worker --folder run01
+```
+
+Give each chat only its own printed prompt. Enter the planner’s commands first. Once it posts work, relay the worker’s commands until completion. Return JSON responses to the issuing chat. Let the planner check the task and save its plan. A fresh process can read it with `echo 'GET plan/final' | python3 pool.py run01/pool.db reader`.
+
+### Optional Gemini API runner
+
+Install `google-genai` with `python3 -m pip install google-genai` and supply `GEMINI_API_KEY` through your environment. Set `GEMINI_MODEL` to override the default. Run `python3 experiment.py`. API usage may incur charges. The runner limits each of three stages to ten model calls, keeps separate histories, and validates the worker’s figures. It does not grade the plan’s prose. The API path has been tested with simulated replies only. The recorded live run used the browser.
 
 ## A handoff in nine commands
 

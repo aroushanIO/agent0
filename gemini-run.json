@@ -1,0 +1,159 @@
+[
+  {
+    "actor": "planner",
+    "command": "PUT assumptions {\"budget\":5000,\"setup\":1400,\"marketing\":600,\"variable_cost\":5,\"selling_price\":9}",
+    "reply": {
+      "ok": true,
+      "data": {
+        "name": "assumptions",
+        "value": {
+          "budget": 5000,
+          "setup": 1400,
+          "marketing": 600,
+          "variable_cost": 5,
+          "selling_price": 9
+        },
+        "by": "planner",
+        "at": 1797188428
+      }
+    }
+  },
+  {
+    "actor": "planner",
+    "command": "POST calc USING assumptions \"Calculate maximum whole meals before any sales (capacity), break-even meals on fixed costs (break_even), and profit at full sell-through (profit). Return JSON with numeric keys capacity, break_even, and profit.\"",
+    "reply": {
+      "ok": true,
+      "data": {
+        "name": "calc",
+        "by": "planner",
+        "at": 1797188428,
+        "source": "assumptions",
+        "instruction": "Calculate maximum whole meals before any sales (capacity), break-even meals on fixed costs (break_even), and profit at full sell-through (profit). Return JSON with numeric keys capacity, break_even, and profit.",
+        "ticket": 0
+      }
+    }
+  },
+  {
+    "actor": "worker",
+    "command": "OPEN",
+    "reply": {
+      "ok": true,
+      "data": [
+        "calc"
+      ]
+    }
+  },
+  {
+    "actor": "worker",
+    "command": "TAKE calc",
+    "reply": {
+      "ok": true,
+      "data": {
+        "name": "calc",
+        "by": "planner",
+        "at": 1797188428,
+        "source": "assumptions",
+        "instruction": "Calculate maximum whole meals before any sales (capacity), break-even meals on fixed costs (break_even), and profit at full sell-through (profit). Return JSON with numeric keys capacity, break_even, and profit.",
+        "ticket": 1,
+        "owner": "worker",
+        "until": 1797188745
+      }
+    }
+  },
+  {
+    "actor": "worker",
+    "command": "GET assumptions",
+    "reply": {
+      "ok": true,
+      "data": {
+        "name": "assumptions",
+        "value": {
+          "budget": 5000,
+          "setup": 1400,
+          "marketing": 600,
+          "variable_cost": 5,
+          "selling_price": 9
+        },
+        "by": "planner",
+        "at": 1797188428
+      }
+    }
+  },
+  {
+    "actor": "worker",
+    "command": "DONE calc 1 AS result {\"capacity\": 600, \"break_even\": 500, \"profit\": 400}",
+    "reply": {
+      "ok": true,
+      "data": {
+        "name": "calc",
+        "by": "planner",
+        "at": 1797188428,
+        "source": "assumptions",
+        "instruction": "Calculate maximum whole meals before any sales (capacity), break-even meals on fixed costs (break_even), and profit at full sell-through (profit). Return JSON with numeric keys capacity, break_even, and profit.",
+        "ticket": 1,
+        "owner": "worker",
+        "until": 1797188745,
+        "result": "result",
+        "completed": 1797188462
+      }
+    }
+  },
+  {
+    "actor": "planner",
+    "command": "CHECK calc",
+    "reply": {
+      "ok": true,
+      "data": {
+        "name": "calc",
+        "by": "planner",
+        "at": 1797188428,
+        "source": "assumptions",
+        "instruction": "Calculate maximum whole meals before any sales (capacity), break-even meals on fixed costs (break_even), and profit at full sell-through (profit). Return JSON with numeric keys capacity, break_even, and profit.",
+        "ticket": 1,
+        "owner": "worker",
+        "until": 1797188745,
+        "result": "result",
+        "completed": 1797188462,
+        "state": "done"
+      }
+    }
+  },
+  {
+    "actor": "planner",
+    "command": "GET result",
+    "reply": {
+      "ok": true,
+      "data": {
+        "name": "result",
+        "value": {
+          "capacity": 600,
+          "break_even": 500,
+          "profit": 400
+        },
+        "by": "worker",
+        "at": 1797188462,
+        "task": "calc",
+        "source": "assumptions"
+      }
+    }
+  },
+  {
+    "actor": "planner",
+    "command": "PUT plan/final {\"plan\":\"Launch a fictional vegetarian meal delivery pilot near Purdue with $5,000 budget ($1,400 setup, $600 marketing), pricing meals at $9 against $5 variable cost to fund 600 whole meals before sales, break even at 500 meals, and target $400 profit at full sell-through.\",\"capacity\":600,\"break_even\":500,\"profit\":400,\"risk\":\"Demand could fall short of 500 meals during academic breaks or exam weeks, leaving fixed costs uncovered.\"}",
+    "reply": {
+      "ok": true,
+      "data": {
+        "name": "plan/final",
+        "value": {
+          "plan": "Launch a fictional vegetarian meal delivery pilot near Purdue with $5,000 budget ($1,400 setup, $600 marketing), pricing meals at $9 against $5 variable cost to fund 600 whole meals before sales, break even at 500 meals, and target $400 profit at full sell-through.",
+          "capacity": 600,
+          "break_even": 500,
+          "profit": 400,
+          "risk": "Demand could fall short of 500 meals during academic breaks or exam weeks, leaving fixed costs uncovered."
+        },
+        "by": "planner",
+        "at": 1797188486
+      }
+    }
+  }
+]
