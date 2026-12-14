@@ -1,0 +1,4 @@
+measure,plain,a0_warm,a0_setup,a0_total,savings_pct
+utf8_bytes,15932,8462,292,8754,45.05
+o200k_base,4583,3234,156,3390,26.03
+cl100k_base,4583,3234,154,3388,26.07

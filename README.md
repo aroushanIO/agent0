@@ -4,6 +4,15 @@
 
 Start with an empty storage pool. One agent records an observation, extracts the part another agent needs, and posts a task. A second agent can pick up the work in a fresh session with no access to the first agent’s conversation.
 
+## Research on reusable workflows
+
+**Preliminary result.** Across 100 inputs in 10 repeated task families, Gemini planning plus A0 execution returned 100/100 correct answers and used 1,613 model tokens. Gemini answering each input directly returned 79/100 and used 9,296 tokens. The hybrid reused plans and executed them locally, so the 82.65% reduction does not isolate compact encoding.
+
+- [Findings and reproduction commands](research/FINDINGS.md)
+- [Experiment 039 and publication plan](research/PROTOCOL.md)
+
+The original POOL handoff prototype is documented below.
+
 ## Run the experiment
 
 Use Python 3.10+ from the repository root. The offline runs use the standard library.

@@ -1,0 +1,5 @@
+{
+  "numbers": ["positive","even","unique","square","absolute","sum","min","max","count","negate"],
+  "words": ["lower","upper","trim","nonempty","distinct","sort","reverse","first","last","size"],
+  "triples": ["0","1","2","3"]
+}
