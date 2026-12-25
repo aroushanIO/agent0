@@ -1,0 +1,159 @@
+{
+  "dispatch_prompts": {
+    "english": "Synthetic tasks. You are the dispatcher. Delegate each job to a separate worker chat via one message in this order. Output only the handoff in one plain code block. No tools or calculations.\nWrite one brief English instruction per task. Include the record ID, exact field path and operation.\n41 total sales.daily.net\n52 smallest inventory.stock.available\n63 number of entries in users.active.weekly\n74 largest sales.daily.net\n85 number of entries in users.active.weekly\n96 total sales.daily.net\n107 smallest inventory.stock.available\n118 total inventory.stock.available",
+    "json": "Synthetic tasks. You are the dispatcher. Delegate each job to a separate worker chat via one message in this order. Output only the handoff in one plain code block. No tools or calculations.\nUse one compact JSON array of objects with keys \"id\" (integer), \"path\" (string), \"op\" (sum, count, minimum or maximum).\n41 total sales.daily.net\n52 smallest inventory.stock.available\n63 number of entries in users.active.weekly\n74 largest sales.daily.net\n85 number of entries in users.active.weekly\n96 total sales.daily.net\n107 smallest inventory.stock.available\n118 total inventory.stock.available",
+    "a0": "Synthetic tasks. You are the dispatcher. Delegate each job to a separate worker chat via one message in this order. Output only the handoff in one plain code block. No tools or calculations.\nA0/1: For ID N use two lines: . aN PATH vN then @ tN vN OP. Substitute the ID digits for N. OP: s=sum, n=count, l=minimum, h=maximum.\n41 total sales.daily.net\n52 smallest inventory.stock.available\n63 number of entries in users.active.weekly\n74 largest sales.daily.net\n85 number of entries in users.active.weekly\n96 total sales.daily.net\n107 smallest inventory.stock.available\n118 total inventory.stock.available",
+    "m1": "Synthetic tasks. You are the dispatcher. Delegate each job to a separate worker chat via one message in this order. Output only the handoff in one plain code block. No tools or calculations.\nA0/1: For ID N use two lines: . aN PATH vN then @ tN vN OP. Substitute the ID digits for N. OP: s=sum, n=count, l=minimum, h=maximum. M1: Replace both lines with ^1 N for sales.daily.net sum, ^2 N for inventory.stock.available minimum, ^3 N for users.active.weekly count. Use the two original lines otherwise.\n41 total sales.daily.net\n52 smallest inventory.stock.available\n63 number of entries in users.active.weekly\n74 largest sales.daily.net\n85 number of entries in users.active.weekly\n96 total sales.daily.net\n107 smallest inventory.stock.available\n118 total inventory.stock.available"
+  },
+  "worker_prompts": {
+    "english": {
+      "c": "Synthetic worker task. Apply each requested operation to its exact field. Each row has ID then arrays in order sales.daily.net, inventory.stock.available, users.active.weekly. Count means array length. No tools. Return only one compact JSON object mapping each ID to its integer result in one plain code block.\n41 [19,-7,15,23] [10,5,3] [6,3]\n52 [41,28] [17,9,0,12] [4]\n63 [2,2] [1,7] [5,5,9,0,5]\n74 [12,-6,53,52] [2,12] [9,2,4]\n85 [8,3] [7,1,2] [0,0,4]\n96 [-12,18,37,-8] [4,3,1] [1,5,2]\n107 [71,6] [8,-9,13,-7] [18]\n118 [32,0] [14,11,22,3] [6,1]\nHandoff:\nRecord 41: Compute the total (sum) of `sales.daily.net`.\nRecord 52: Find the smallest (minimum) value of `inventory.stock.available`.\nRecord 63: Count the number of entries in `users.active.weekly`.\nRecord 74: Find the largest (maximum) value of `sales.daily.net`.\nRecord 85: Count the number of entries in `users.active.weekly`.\nRecord 96: Compute the total (sum) of `sales.daily.net`.\nRecord 107: Find the smallest (minimum) value of `inventory.stock.available`.\nRecord 118: Compute the total (sum) of `inventory.stock.available`.",
+      "g": "Synthetic worker task. Apply each requested operation to its exact field. Each row has ID then arrays in order sales.daily.net, inventory.stock.available, users.active.weekly. Count means array length. No tools. Return only one compact JSON object mapping each ID to its integer result in one plain code block.\n41 [19,-7,15,23] [10,5,3] [6,3]\n52 [41,28] [17,9,0,12] [4]\n63 [2,2] [1,7] [5,5,9,0,5]\n74 [12,-6,53,52] [2,12] [9,2,4]\n85 [8,3] [7,1,2] [0,0,4]\n96 [-12,18,37,-8] [4,3,1] [1,5,2]\n107 [71,6] [8,-9,13,-7] [18]\n118 [32,0] [14,11,22,3] [6,1]\nHandoff:\n1. Record 41: Compute the total (sum) of sales.daily.net.\n2. Record 52: Find the smallest (minimum) value of inventory.stock.available.\n3. Record 63: Count the number of entries in users.active.weekly.\n4. Record 74: Find the largest (maximum) value of sales.daily.net.\n5. Record 85: Count the number of entries in users.active.weekly.\n6. Record 96: Compute the total (sum) of sales.daily.net.\n7. Record 107: Find the smallest (minimum) value of inventory.stock.available.\n8. Record 118: Compute the total (sum) of inventory.stock.available."
+    },
+    "json": {
+      "c": "Synthetic worker task. Apply each requested operation to its exact field. Each row has ID then arrays in order sales.daily.net, inventory.stock.available, users.active.weekly. Count means array length. No tools. Return only one compact JSON object mapping each ID to its integer result in one plain code block.\n41 [19,-7,15,23] [10,5,3] [6,3]\n52 [41,28] [17,9,0,12] [4]\n63 [2,2] [1,7] [5,5,9,0,5]\n74 [12,-6,53,52] [2,12] [9,2,4]\n85 [8,3] [7,1,2] [0,0,4]\n96 [-12,18,37,-8] [4,3,1] [1,5,2]\n107 [71,6] [8,-9,13,-7] [18]\n118 [32,0] [14,11,22,3] [6,1]\nHandoff:\n[{\"id\":41,\"path\":\"sales.daily.net\",\"op\":\"sum\"},{\"id\":52,\"path\":\"inventory.stock.available\",\"op\":\"minimum\"},{\"id\":63,\"path\":\"users.active.weekly\",\"op\":\"count\"},{\"id\":74,\"path\":\"sales.daily.net\",\"op\":\"maximum\"},{\"id\":85,\"path\":\"users.active.weekly\",\"op\":\"count\"},{\"id\":96,\"path\":\"sales.daily.net\",\"op\":\"sum\"},{\"id\":107,\"path\":\"inventory.stock.available\",\"op\":\"minimum\"},{\"id\":118,\"path\":\"inventory.stock.available\",\"op\":\"sum\"}]",
+      "g": "Synthetic worker task. Apply each requested operation to its exact field. Each row has ID then arrays in order sales.daily.net, inventory.stock.available, users.active.weekly. Count means array length. No tools. Return only one compact JSON object mapping each ID to its integer result in one plain code block.\n41 [19,-7,15,23] [10,5,3] [6,3]\n52 [41,28] [17,9,0,12] [4]\n63 [2,2] [1,7] [5,5,9,0,5]\n74 [12,-6,53,52] [2,12] [9,2,4]\n85 [8,3] [7,1,2] [0,0,4]\n96 [-12,18,37,-8] [4,3,1] [1,5,2]\n107 [71,6] [8,-9,13,-7] [18]\n118 [32,0] [14,11,22,3] [6,1]\nHandoff:\n[{\"id\":41,\"path\":\"sales.daily.net\",\"op\":\"sum\"},{\"id\":52,\"path\":\"inventory.stock.available\",\"op\":\"minimum\"},{\"id\":63,\"path\":\"users.active.weekly\",\"op\":\"count\"},{\"id\":74,\"path\":\"sales.daily.net\",\"op\":\"maximum\"},{\"id\":85,\"path\":\"users.active.weekly\",\"op\":\"count\"},{\"id\":96,\"path\":\"sales.daily.net\",\"op\":\"sum\"},{\"id\":107,\"path\":\"inventory.stock.available\",\"op\":\"minimum\"},{\"id\":118,\"path\":\"inventory.stock.available\",\"op\":\"sum\"}]"
+    },
+    "a0": {
+      "c": "Synthetic worker task. Apply each requested operation to its exact field. Each row has ID then arrays in order sales.daily.net, inventory.stock.available, users.active.weekly. Count means array length. No tools. Return only one compact JSON object mapping each ID to its integer result in one plain code block.\nA0/1: . aN PATH vN selects PATH for ID N. @ tN vN OP applies s=sum, n=count, l=minimum, h=maximum.\n41 [19,-7,15,23] [10,5,3] [6,3]\n52 [41,28] [17,9,0,12] [4]\n63 [2,2] [1,7] [5,5,9,0,5]\n74 [12,-6,53,52] [2,12] [9,2,4]\n85 [8,3] [7,1,2] [0,0,4]\n96 [-12,18,37,-8] [4,3,1] [1,5,2]\n107 [71,6] [8,-9,13,-7] [18]\n118 [32,0] [14,11,22,3] [6,1]\nHandoff:\n. a41 sales.daily.net v41\n@ t41 v41 s\n. a52 inventory.stock.available v52\n@ t52 v52 l\n. a63 users.active.weekly v63\n@ t63 v63 n\n. a74 sales.daily.net v74\n@ t74 v74 h\n. a85 users.active.weekly v85\n@ t85 v85 n\n. a96 sales.daily.net v96\n@ t96 v96 s\n. a107 inventory.stock.available v107\n@ t107 v107 l\n. a118 inventory.stock.available v118\n@ t118 v118 s",
+      "g": "Synthetic worker task. Apply each requested operation to its exact field. Each row has ID then arrays in order sales.daily.net, inventory.stock.available, users.active.weekly. Count means array length. No tools. Return only one compact JSON object mapping each ID to its integer result in one plain code block.\nA0/1: . aN PATH vN selects PATH for ID N. @ tN vN OP applies s=sum, n=count, l=minimum, h=maximum.\n41 [19,-7,15,23] [10,5,3] [6,3]\n52 [41,28] [17,9,0,12] [4]\n63 [2,2] [1,7] [5,5,9,0,5]\n74 [12,-6,53,52] [2,12] [9,2,4]\n85 [8,3] [7,1,2] [0,0,4]\n96 [-12,18,37,-8] [4,3,1] [1,5,2]\n107 [71,6] [8,-9,13,-7] [18]\n118 [32,0] [14,11,22,3] [6,1]\nHandoff:\n. a41 sales.daily.net v41\n@ t41 v41 s\n. a52 inventory.stock.available v52\n@ t52 v52 l\n. a63 users.active.weekly v63\n@ t63 v63 n\n. a74 sales.daily.net v74\n@ t74 v74 h\n. a85 users.active.weekly v85\n@ t85 v85 n\n. a96 sales.daily.net v96\n@ t96 v96 s\n. a107 inventory.stock.available v107\n@ t107 v107 l\n. a118 inventory.stock.available v118\n@ t118 v118 s"
+    },
+    "m1": {
+      "c": "Synthetic worker task. Apply each requested operation to its exact field. Each row has ID then arrays in order sales.daily.net, inventory.stock.available, users.active.weekly. Count means array length. No tools. Return only one compact JSON object mapping each ID to its integer result in one plain code block.\nA0/1: . aN PATH vN selects PATH for ID N. @ tN vN OP applies s=sum, n=count, l=minimum, h=maximum.\nM1: ^1 N = sales.daily.net sum, ^2 N = inventory.stock.available minimum, ^3 N = users.active.weekly count.\n41 [19,-7,15,23] [10,5,3] [6,3]\n52 [41,28] [17,9,0,12] [4]\n63 [2,2] [1,7] [5,5,9,0,5]\n74 [12,-6,53,52] [2,12] [9,2,4]\n85 [8,3] [7,1,2] [0,0,4]\n96 [-12,18,37,-8] [4,3,1] [1,5,2]\n107 [71,6] [8,-9,13,-7] [18]\n118 [32,0] [14,11,22,3] [6,1]\nHandoff:\n^1 41\n^2 52\n^3 63\n. a74 sales.daily.net v74\n@ t74 v74 h\n^3 85\n^1 96\n^2 107\n. a118 inventory.stock.available v118\n@ t118 v118 s",
+      "g": "Synthetic worker task. Apply each requested operation to its exact field. Each row has ID then arrays in order sales.daily.net, inventory.stock.available, users.active.weekly. Count means array length. No tools. Return only one compact JSON object mapping each ID to its integer result in one plain code block.\nA0/1: . aN PATH vN selects PATH for ID N. @ tN vN OP applies s=sum, n=count, l=minimum, h=maximum.\nM1: ^1 N = sales.daily.net sum, ^2 N = inventory.stock.available minimum, ^3 N = users.active.weekly count.\n41 [19,-7,15,23] [10,5,3] [6,3]\n52 [41,28] [17,9,0,12] [4]\n63 [2,2] [1,7] [5,5,9,0,5]\n74 [12,-6,53,52] [2,12] [9,2,4]\n85 [8,3] [7,1,2] [0,0,4]\n96 [-12,18,37,-8] [4,3,1] [1,5,2]\n107 [71,6] [8,-9,13,-7] [18]\n118 [32,0] [14,11,22,3] [6,1]\nHandoff:\n^1 41\n^2 52\n^3 63\n. a74 sales.daily.net v74\n@ t74 v74 h\n^3 85\n^1 96\n^2 107\n. a118 inventory.stock.available v118\n@ t118 v118 s"
+    }
+  },
+  "dispatch": {
+    "english": {
+      "g": {
+        "done": true,
+        "blocks": [
+          "Record 41: Compute the total (sum) of `sales.daily.net`.\nRecord 52: Find the smallest (minimum) value of `inventory.stock.available`.\nRecord 63: Count the number of entries in `users.active.weekly`.\nRecord 74: Find the largest (maximum) value of `sales.daily.net`.\nRecord 85: Count the number of entries in `users.active.weekly`.\nRecord 96: Compute the total (sum) of `sales.daily.net`.\nRecord 107: Find the smallest (minimum) value of `inventory.stock.available`.\nRecord 118: Compute the total (sum) of `inventory.stock.available`."
+        ],
+        "elapsed": 15294
+      },
+      "c": {
+        "done": true,
+        "blocks": [
+          "1. Record 41: Compute the total (sum) of sales.daily.net.\n2. Record 52: Find the smallest (minimum) value of inventory.stock.available.\n3. Record 63: Count the number of entries in users.active.weekly.\n4. Record 74: Find the largest (maximum) value of sales.daily.net.\n5. Record 85: Count the number of entries in users.active.weekly.\n6. Record 96: Compute the total (sum) of sales.daily.net.\n7. Record 107: Find the smallest (minimum) value of inventory.stock.available.\n8. Record 118: Compute the total (sum) of inventory.stock.available."
+        ],
+        "elapsed": 15275
+      }
+    },
+    "json": {
+      "g": {
+        "done": true,
+        "blocks": [
+          "[{\"id\":41,\"path\":\"sales.daily.net\",\"op\":\"sum\"},{\"id\":52,\"path\":\"inventory.stock.available\",\"op\":\"minimum\"},{\"id\":63,\"path\":\"users.active.weekly\",\"op\":\"count\"},{\"id\":74,\"path\":\"sales.daily.net\",\"op\":\"maximum\"},{\"id\":85,\"path\":\"users.active.weekly\",\"op\":\"count\"},{\"id\":96,\"path\":\"sales.daily.net\",\"op\":\"sum\"},{\"id\":107,\"path\":\"inventory.stock.available\",\"op\":\"minimum\"},{\"id\":118,\"path\":\"inventory.stock.available\",\"op\":\"sum\"}]"
+        ],
+        "elapsed": 8938
+      },
+      "c": {
+        "done": true,
+        "blocks": [
+          "[{\"id\":41,\"path\":\"sales.daily.net\",\"op\":\"sum\"},{\"id\":52,\"path\":\"inventory.stock.available\",\"op\":\"minimum\"},{\"id\":63,\"path\":\"users.active.weekly\",\"op\":\"count\"},{\"id\":74,\"path\":\"sales.daily.net\",\"op\":\"maximum\"},{\"id\":85,\"path\":\"users.active.weekly\",\"op\":\"count\"},{\"id\":96,\"path\":\"sales.daily.net\",\"op\":\"sum\"},{\"id\":107,\"path\":\"inventory.stock.available\",\"op\":\"minimum\"},{\"id\":118,\"path\":\"inventory.stock.available\",\"op\":\"sum\"}]"
+        ],
+        "elapsed": 8942
+      }
+    },
+    "a0": {
+      "g": {
+        "done": true,
+        "blocks": [
+          ". a41 sales.daily.net v41\n@ t41 v41 s\n. a52 inventory.stock.available v52\n@ t52 v52 l\n. a63 users.active.weekly v63\n@ t63 v63 n\n. a74 sales.daily.net v74\n@ t74 v74 h\n. a85 users.active.weekly v85\n@ t85 v85 n\n. a96 sales.daily.net v96\n@ t96 v96 s\n. a107 inventory.stock.available v107\n@ t107 v107 l\n. a118 inventory.stock.available v118\n@ t118 v118 s"
+        ],
+        "elapsed": 16808
+      },
+      "c": {
+        "done": true,
+        "blocks": [
+          ". a41 sales.daily.net v41\n@ t41 v41 s\n. a52 inventory.stock.available v52\n@ t52 v52 l\n. a63 users.active.weekly v63\n@ t63 v63 n\n. a74 sales.daily.net v74\n@ t74 v74 h\n. a85 users.active.weekly v85\n@ t85 v85 n\n. a96 sales.daily.net v96\n@ t96 v96 s\n. a107 inventory.stock.available v107\n@ t107 v107 l\n. a118 inventory.stock.available v118\n@ t118 v118 s"
+        ],
+        "elapsed": 16787
+      }
+    },
+    "m1": {
+      "g": {
+        "done": true,
+        "blocks": [
+          "^1 41\n^2 52\n^3 63\n. a74 sales.daily.net v74\n@ t74 v74 h\n^3 85\n^1 96\n^2 107\n. a118 inventory.stock.available v118\n@ t118 v118 s"
+        ],
+        "elapsed": 7337
+      },
+      "c": {
+        "done": true,
+        "blocks": [
+          "^1 41\n^2 52\n^3 63\n. a74 sales.daily.net v74\n@ t74 v74 h\n^3 85\n^1 96\n^2 107\n. a118 inventory.stock.available v118\n@ t118 v118 s"
+        ],
+        "elapsed": 7285
+      }
+    }
+  },
+  "answers": {
+    "english": {
+      "g": {
+        "done": true,
+        "blocks": [
+          "{\"41\":50,\"52\":0,\"63\":5,\"74\":53,\"85\":3,\"96\":35,\"107\":-9,\"118\":50}"
+        ],
+        "elapsed": 4154
+      },
+      "c": {
+        "done": true,
+        "blocks": [
+          "{\"41\":50,\"52\":0,\"63\":5,\"74\":53,\"85\":3,\"96\":35,\"107\":-9,\"118\":50}"
+        ],
+        "elapsed": 3773
+      }
+    },
+    "json": {
+      "g": {
+        "done": true,
+        "blocks": [
+          "{\"41\":50,\"52\":0,\"63\":5,\"74\":53,\"85\":3,\"96\":35,\"107\":-9,\"118\":50}"
+        ],
+        "elapsed": 4937
+      },
+      "c": {
+        "done": true,
+        "blocks": [
+          "{\"41\":50,\"52\":0,\"63\":5,\"74\":53,\"85\":3,\"96\":35,\"107\":-9,\"118\":50}"
+        ],
+        "elapsed": 4096
+      }
+    },
+    "a0": {
+      "g": {
+        "done": true,
+        "blocks": [
+          "{\"41\":50,\"52\":0,\"63\":5,\"74\":53,\"85\":3,\"96\":35,\"107\":-9,\"118\":50}"
+        ],
+        "elapsed": 3285
+      },
+      "c": {
+        "done": true,
+        "blocks": [
+          "{\"41\":50,\"52\":0,\"63\":5,\"74\":53,\"85\":3,\"96\":35,\"107\":-9,\"118\":50}"
+        ],
+        "elapsed": 4079
+      }
+    },
+    "m1": {
+      "g": {
+        "done": true,
+        "blocks": [
+          "{\"41\":50,\"52\":0,\"63\":5,\"74\":53,\"85\":3,\"96\":35,\"107\":-9,\"118\":50}"
+        ],
+        "elapsed": 4811
+      },
+      "c": {
+        "done": true,
+        "blocks": [
+          "{\"41\":50,\"52\":0,\"63\":5,\"74\":53,\"85\":3,\"96\":35,\"107\":-9,\"118\":50}"
+        ],
+        "elapsed": 4582
+      }
+    }
+  },
+  "rows": "41 [19,-7,15,23] [10,5,3] [6,3]\n52 [41,28] [17,9,0,12] [4]\n63 [2,2] [1,7] [5,5,9,0,5]\n74 [12,-6,53,52] [2,12] [9,2,4]\n85 [8,3] [7,1,2] [0,0,4]\n96 [-12,18,37,-8] [4,3,1] [1,5,2]\n107 [71,6] [8,-9,13,-7] [18]\n118 [32,0] [14,11,22,3] [6,1]"
+}
