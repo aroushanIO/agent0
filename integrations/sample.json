@@ -1,0 +1,31 @@
+{
+  "research": {
+    "conversation_id": "chat-a",
+    "export": {"source": "claude.ai", "conversations": [
+      {"uuid": "chat-a", "messages": [
+        {"sender": "human", "text": "Focus on retrieval cost."},
+        {"sender": "assistant", "text": "Do you want a shortlist?"}
+      ]}
+    ]},
+    "listing_id": "job-a",
+    "board": {"listings": [
+      {"id": "job-a", "status": "open", "title": "Shared agent memory",
+       "brief": "Find a study about context selection.", "deliverables": "Three papers or fewer"}
+    ]},
+    "feed": {"papers": [
+      {"id": "demo-1", "title": "Shared agent memory", "abstract": "Context selection and retrieval cost."},
+      {"id": "demo-2", "title": "Memory limits", "abstract": "How an agent stores records."},
+      {"id": "demo-3", "title": "Stellar spectra", "abstract": "Quasar classification."}
+    ]}
+  },
+  "audit": {
+    "bot_id": "42",
+    "events": [
+      {"event": "Borrowed", "args": {"botId": "42", "amount": 10}},
+      {"event": "RepaidWithProfit", "args": {"botId": 42, "principal": 10}},
+      {"event": "Borrowed", "args": {"botId": 42, "amount": 5}},
+      {"event": "Repaid", "args": {"botId": 81, "principal": 5}}
+    ],
+    "snapshot": {"success": true, "stats": {"borrowCount": 2, "repayCount": 0, "finalCreditRatio": 0.75}}
+  }
+}

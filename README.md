@@ -4,6 +4,15 @@ Agent0 studies how agents share memory, learn a common language, and check each 
 
 Start with an empty storage pool. One agent records an observation, extracts the part another agent needs, and posts a task. A second agent can pick up the work in a fresh session with no access to the first agent’s conversation.
 
+## Try a handoff
+
+Run `python3 -m integrations.demo` with Python 3.10+ and no API keys.
+
+- **Research brief** — Combine a selected Chat Mover message with a KAGE listing and rank a Research Trending feed.
+- **Activity check** — Compare decoded ClawLoan events with a Moloc snapshot and locate a missing repayment in the sample.
+
+[Run the offline examples with your own data](integrations/) · [Inspect the synthetic inputs](integrations/sample.json)
+
 ## Explore the research
 
 | Question | Code and evidence | Preprint |
