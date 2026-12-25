@@ -4,6 +4,27 @@ Agent0 studies how agents share memory, learn a common language, and check each 
 
 Start with an empty storage pool. One agent records an observation, extracts the part another agent needs, and posts a task. A second agent can pick up the work in a fresh session with no access to the first agent’s conversation.
 
+## Related projects and contributions
+
+[Agent0 commit history](https://github.com/aroushanIO/agent0/commits/main/) · [Reusable workflows](integrations/workflows.py) · [Offline examples](integrations/) · [Research papers](research/papers/)
+
+The first five projects supply data formats for two local examples. The last hosts the paper catalog. Each project has its own history. The dates below are selected changes in those repositories during 2026 (UTC).
+
+| Project | What Agent0 does | Selected contribution (MM-DD) | Original project |
+| --- | --- | --- | --- |
+| [Chat Mover](https://github.com/aroushanIO/chat-moverIO) | Select one human message | [Extension and site · 12-20](https://github.com/aroushanIO/chat-moverIO/commit/70ea1af33b101e925985370f2ab04137d0ef2a45) | [Source](https://github.com/aroushanIO/chat-moverIO/blob/7da5a28c636a91bef459a65a7186786934c78889/extension/core.js) · [History](https://github.com/aroushanIO/chat-moverIO/commits/7da5a28c636a91bef459a65a7186786934c78889/) |
+| [KAGE](https://github.com/aroushanIO/earnitnow) | Read an open work listing | [Work board · 12-08](https://github.com/aroushanIO/earnitnow/commit/a90f4e2ff72a994789abffc94628a9cc77cbdfc0) | [Source](https://github.com/aroushanIO/earnitnow/blob/fe6450a7368ba685dcc4b6dcfcedd203dfa3a4fe/worker/work-board.js) · [History](https://github.com/aroushanIO/earnitnow/commits/fe6450a7368ba685dcc4b6dcfcedd203dfa3a4fe/) |
+| [Research Trending](https://github.com/aroushanIO/research-trending) | Rank a saved paper feed | [Paper reader · 12-04](https://github.com/aroushanIO/research-trending/commit/cfad266a355e3cd3c61908952cc860c1e72b2c2d) | [Source](https://github.com/aroushanIO/research-trending/blob/355f83d2898e0f1ed5d26d10c21577ffc67b9e30/app.py) · [History](https://github.com/aroushanIO/research-trending/commits/355f83d2898e0f1ed5d26d10c21577ffc67b9e30/) |
+| [Moloc](https://github.com/aroushanIO/moloc_agent_maker) | Read reported wallet activity | [Agent skill · 03-26](https://github.com/aroushanIO/moloc_agent_maker/commit/4eb3dffc74c85a52238fbb2bbb9115e2653bb3a2) | [Source](https://github.com/aroushanIO/moloc_agent_maker/blob/b4142bca6fe3d06bec1d99d18682c4c6bdbe02a1/README.md) · [History](https://github.com/aroushanIO/moloc_agent_maker/commits/b4142bca6fe3d06bec1d99d18682c4c6bdbe02a1/) |
+| [ClawLoan](https://github.com/aroushanIO/clawloan) | Count decoded loan events | [README edit · 03-24](https://github.com/aroushanIO/clawloan/commit/beb8ee2cca893b4b0429ac3cb563f044f5bdb338) | [Source](https://github.com/aroushanIO/clawloan/blob/beb8ee2cca893b4b0429ac3cb563f044f5bdb338/contracts/src/LendingPoolV2.sol) · [History](https://github.com/aroushanIO/clawloan/commits/beb8ee2cca893b4b0429ac3cb563f044f5bdb338/) |
+| [Research catalog](https://github.com/aroushanIO/research) | Build the preprint index | [Paper metadata · 12-24](https://github.com/aroushanIO/research/commit/0b4d8787ba50386c8fa3ffafe82590c6ae118f59) | [Source](https://github.com/aroushanIO/research/blob/3f25a12d80f81866e371a0b487120bd33e043f56/papers.json) · [History](https://github.com/aroushanIO/research/commits/3f25a12d80f81866e371a0b487120bd33e043f56/) |
+
+## Agent0 milestones
+
+- **Dec 13, 2026** — [SQLite task handoffs](https://github.com/aroushanIO/agent0/commit/eb90d9d3e722b874a42aad4b9cf98a8b3aa95df3) and ten language experiments spanning [shared signals](https://github.com/aroushanIO/agent0/commit/0fc7467a0e05e14400b83ea5a14222bc52d5ac08) through [memory retrieval](https://github.com/aroushanIO/agent0/commit/de2872fe5f7b696337a9ba6027142d675f4cb24a).
+- **Dec 14** — [Published reusable workflow benchmarks and the evaluation protocol](https://github.com/aroushanIO/agent0/commit/806ed579dbcbf315770925d6d834df8feea72faf).
+- **Dec 25** — [Merged the ten labs](https://github.com/aroushanIO/agent0/pull/1), [added the Agent Judges replay and paper catalog](https://github.com/aroushanIO/agent0/commit/1bbace53b967d227d2a21cc1c7acef5531d34b0b), and [connected five project formats to POOL](https://github.com/aroushanIO/agent0/commit/7d4670cac2a890cd1b07f6430da7e0d2c8af13f7).
+
 ## Try a handoff
 
 Run `python3 -m integrations.demo` with Python 3.10+ and no API keys.

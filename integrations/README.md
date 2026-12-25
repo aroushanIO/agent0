@@ -9,6 +9,25 @@ python3 -m unittest integrations.test_adapters
 
 The demo uses the standard library and a temporary SQLite pool. All [inputs](sample.json) are fictional. No credentials, web requests or wallet are required. The adapters accept parsed Python dictionaries and lists. They read selected fields from saved records without modifying the source applications.
 
+## Reuse the workflows
+
+Both examples use the same [POOL task runner](workflows.py). Import the jobs directly from the repository root. The following example uses the bundled fixtures and one temporary pool for both tasks.
+
+```python
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from integrations import research_job, audit_job
+
+sample = json.loads(Path("integrations/sample.json").read_text(encoding="utf-8"))
+with TemporaryDirectory() as folder:
+    db = Path(folder) / "pool.db"
+    print(research_job(db, **sample["research"])["papers"])
+    print(audit_job(db, **sample["audit"])["event_minus_reported"])
+```
+
+Use [adapters.py](adapters.py) to inspect the field selection and scoring logic independently. The [demo module](demo.py) remains available for existing imports.
+
 ## Find papers for a brief
 
 A planner selects one conversation and one open listing by ID. It writes the last human message, title, brief and deliverables to POOL. A reader claims the task, ranks a local paper feed by distinct matching terms and returns up to three matches. Ties use the paper ID. The sample should return demo-1 and demo-2 in that order.
@@ -19,7 +38,7 @@ A planner selects one conversation and one open listing by ID. It writes the las
 | KAGE | [Work board response](https://github.com/aroushanIO/earnitnow/blob/fe6450a7368ba685dcc4b6dcfcedd203dfa3a4fe/worker/work-board.js) | listings, id, status, title, brief, deliverables |
 | Research Trending | [Saved feed](https://github.com/aroushanIO/research-trending/blob/355f83d2898e0f1ed5d26d10c21577ffc67b9e30/build_pages.py) and [paper metadata](https://github.com/aroushanIO/research-trending/blob/355f83d2898e0f1ed5d26d10c21577ffc67b9e30/app.py) | papers, id, title, abstract |
 
-Use `research_job(db, export, conversation_id, board, listing_id, feed)` from [demo.py](demo.py) with a fresh database path. Supply the list response from KAGE and the full feed object from Research Trending. Refresh the source data before use. Status is read from the snapshot. The last human message is copied verbatim and may contain sensitive information. Review it first. All actors in a POOL database can read its records.
+Use `research_job(db, export, conversation_id, board, listing_id, feed)` from [workflows.py](workflows.py) with a fresh database path. Supply the list response from KAGE and the full feed object from Research Trending. Refresh the source data before use. Status is read from the snapshot. The last human message is copied verbatim and may contain sensitive information. Review it first. All actors in a POOL database can read its records.
 
 ## Compare activity counts
 

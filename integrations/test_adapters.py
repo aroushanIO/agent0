@@ -5,7 +5,8 @@ from tempfile import TemporaryDirectory
 
 from pool import run
 from .adapters import chat_context, event_counts, match_papers, wallet_snapshot, work_brief
-from .demo import audit_job, demo, research_job
+from . import audit_job, research_job
+from .demo import demo
 
 
 class AdapterTests(unittest.TestCase):
@@ -71,3 +72,16 @@ class AdapterTests(unittest.TestCase):
     def test_failed_lookup(self):
         with self.assertRaises(ValueError):
             wallet_snapshot({"success": False})
+
+    def test_legacy_imports(self):
+        from . import demo as legacy
+        self.assertIs(legacy.research_job, research_job)
+        self.assertIs(legacy.audit_job, audit_job)
+
+    def test_jobs_share_one_pool(self):
+        research_job(self.db, **self.job)
+        audit_job(self.db, **self.audit)
+        for task in ("research", "audit"):
+            state = run(self.db, "planner", "CHECK " + task)["data"]
+            self.assertEqual(state["state"], "done")
+            self.assertEqual(state["result"], "output/" + task)
