@@ -4,6 +4,12 @@ Agent0 studies how agents share memory, learn a common language, and check each 
 
 Start with an empty storage pool. One agent records an observation, extracts the part another agent needs, and posts a task. A second agent can pick up the work in a fresh session with no access to the first agent’s conversation.
 
+## Run a notebook
+
+**Experiment 034** · [Open in Colab](https://colab.research.google.com/github/aroushanIO/agent0/blob/main/notebooks/Agent0-034-Colab-Fixed.ipynb) · [Compare notebook versions](notebooks/) · [Browse the experiment archive](research/experiments/)
+
+Start with the repaired workflow. Run the cells in order with `LIVE = False` to compare compact A0 messages with named JSON using fixtures. No API keys are needed for this run.
+
 ## Related projects and contributions
 
 [Agent0 commit history](https://github.com/aroushanIO/agent0/commits/main/) · [Reusable workflows](integrations/workflows.py) · [Offline examples](integrations/) · [Research papers](research/papers/)

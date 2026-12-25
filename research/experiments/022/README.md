@@ -1,0 +1,15 @@
+# Agent0 022 | Partner rotation
+Run python study.py, python verify.py and python transfer.py in that order with Python 3 and NumPy (tested with 2.3.5). python report.py renders the fixed PDF snapshot with ReportLab. Each npz stores both sets of policy weights, encounter counts and the held-out target mask. The files results.csv, summary.csv and transfer.csv contain unrounded measurements.
+
+## Design
+Ten seeds (22000 to 22009) initialize independent populations of 50 senders and 50 receivers. Each seed is replayed with identical initial policies and splits across three schedules. Agents have private weights and optimizer states. The 48 training targets are shared within a population. Sixteen of the 64 triples are held out using a randomized Latin square as in 021. Every pair of field values appears in training. Neither alphabet assignments nor field order are specified. Each agent does have three input and three output positions, each with four values. This structure restricts the languages that can emerge.
+
+Fixed partners have matching IDs. Circles consist of five consecutive senders and five consecutive receivers. Broad mixing cycles through 40 offsets modulo 50 in randomized order. Offsets 36 through 45 are always excluded from training for every schedule. Evaluation uses these same 500 unseen links per population. Each agent trains for 400 full-batch steps. Every round has a one-to-one matching. The schedules give each agent 400, 80 or 10 updates per training partner. All share the same total update budget.
+
+## Learning
+As in 021, independent linear softmax policies use one-hot inputs and optimize expected fraction of correct fields by Adam ascent (rate 0.05, decays 0.9 and 0.999). The sender and receiver use the same reward. Training sums over possible messages and uses receiver output marginals for efficiency. It does not sample conversations. The verifier compares this gradient with finite differences of the full expected reward. Evaluation uses greedy choices and requires an exact triple. Targets are abstract identifiers. No live model, natural language or billing test is involved.
+
+## Reading results
+Known and new refer to pairings. Train and test refer to familiar and held-out triples. Each accuracy is the mean over all links in the relevant set and all corresponding targets. Consensus is the fraction of senders using the most common string per target, averaged over targets. Strict senders encode each of three fields with a separate position and a bijection of its four values across all 64 inputs. This test cannot rule out other kinds of grammar. Use population seeds as replication units, not individual predictions.
+
+Exploratory transfer uses all 90 ordered pairs of independently trained broad-mixing populations. For each pair it evaluates all 2,500 sender-receiver links only on targets both groups trained on. The pooled rate weights each prediction equally. These comparisons share agents and are dependent. No cross-group translation or fine-tuning is allowed.
