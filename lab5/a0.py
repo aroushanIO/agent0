@@ -4,8 +4,13 @@ import json
 import re
 import sys
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-import pool
+
+# Keep the repository root local to this import. It also contains demo.py and experiment.py.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+try:
+    import pool
+finally:
+    sys.path.pop(0)
 
 SOURCE=Path(__file__).with_name('language.md')
 OPS={'sum':sum,'count':len,'minimum':min,'maximum':max}
@@ -129,3 +134,4 @@ class Session:
             return dict(ok=True,data=data)
         except ValueError as e:
             return dict(ok=False,error=str(e))
+

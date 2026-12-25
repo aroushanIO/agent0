@@ -1,0 +1,46 @@
+[
+  {
+    "slug": "sdss",
+    "title": "Spectroscopic Verification and Cross-Survey Auditing of SDSS Classifications",
+    "abstract": "When should an astronomical classifier revise a prediction using existing spectroscopy? I evaluated a fixed rule for reconciling predictions of star, galaxy and quasar with available spectral classifications. On 10,000 previously unused Sloan Digital Sky Survey (SDSS) targets, the rule changed 106 predictions. Agreement with SDSS rose from 95.64% to 96.30%, a gain of 0.66 percentage points (95% plate bootstrap interval 0.46 to 0.86). Of 66 net additional matches, 65 came from the 2,764 targets lacking a usable pair of AllWISE W1 and W2 measurements. Removing both SDSS evidence sources reduced the overall gain to 19 matches. When the survey used for scoring was withheld from verification, agreement rose by 12 of 2,600 DESI matches and remained unchanged for 306 LAMOST matches. A separate catalog audit found conflicting labels for 65 of 2,816 externally matched targets and 17 of 1,035 matches in a second sample. The results identify where verification helped and which spectra merit review. Estimating the fraction of incorrect catalog labels requires independent adjudication.",
+    "doi": "10.5281/zenodo.25604274",
+    "date": "2026-12-24",
+    "pdf": "https://zenodo.org/records/25604274/files/SDSS-Spectral-Verification.pdf?download=1",
+    "md5": "75fa9872959fc027c8d3de34231b842e",
+    "topic": "Astronomy",
+    "summary": "Of 66 net gains in agreement with SDSS, 65 came from targets missing usable infrared measurements in one or both bands."
+  },
+  {
+    "slug": "workflows",
+    "title": "From Learned Signals to Reusable Workflows in Multi-Agent Systems",
+    "abstract": "Artificial agents can learn short signals that help them coordinate, but a signal that works with one partner may fail with another. We synthesize a series of exploratory experiments that examined learned conventions, clarification, and reusable execution. In a signaling game, 23 of 50 flexible senders learned a consistent mapping and field order. Their receivers decoded 67 of 150 held-out combinations. In a separate population experiment, training with 40 partners yielded 82.07% accuracy on familiar instructions with a new partner inside the population and 1.76% across independently trained populations. We developed A0, a designed protocol with an agreed operation dictionary, to test whether agents could use compact commands reliably. In a live study with 100 inputs across ten instruction families, a model that planned once per family and delegated execution to A0 achieved 100 correct answers versus 79 for direct English. It used 1,613 provider-reported tokens versus 9,296. The comparison combines deterministic execution and plan reuse. An equal-execution comparison remains necessary to isolate the contribution of compact encoding.",
+    "doi": "10.5281/zenodo.25174362",
+    "date": "2026-12-14",
+    "pdf": "https://zenodo.org/records/25174362/files/Agent0-A0-Preprint-Formatted.pdf?download=1",
+    "md5": "9a8b603f85352fe04670acd0c3d5bf8a",
+    "topic": "Multi-agent systems",
+    "summary": "Ten instruction families test whether agents can reuse a plan across new requests."
+  },
+  {
+    "slug": "escrow",
+    "title": "The Judge Protects the Money, the Ban Protects the People: LLM Escrow Judges in Agent-to-Agent Marketplaces",
+    "abstract": "LLM agents are beginning to buy and sell freelance work on behalf of people. When payment sits in escrow and the two sides disagree, someone must decide who is paid; today that is a human reviewer, a role that will not scale once both sides are agents. An AI judge is the natural replacement, but prior evaluations of LLM judges grade cooperative outputs, not disputes between parties that lie to win, and do not consider that a judge's verdicts also feed the reputation that decides who is hired next. We study an LLM escrow judge in a simulated agent-to-agent freelance marketplace of 300 persona agents, half of them dishonest, that negotiate, dispute, review, rehire and are penalised over many rounds. Across twelve experiments and over 4,000 live disputes, we find that a strong judge deciding from the case file is right on 92–97.8% of disputes with ≤1% false payments, while a weak judge is fooled by confident claims and injected \"system\" messages; a single instruction that chat statements are claims, not evidence, cuts the rate at which planted lies succeed from 33–43% to 0–3% (p ≤ 0.002). Reputation built from the judge's verdicts separates honest from dishonest agents (AUC 0.92–0.99), but mixing it with peer reviews freezes the market. Finally, requiring evidence that the judge verifies against platform records, combined with a three-strike ban, removes 103 of 150 dishonest agents and no honest ones, while a warn-only control shows that warnings alone do not deter.\n\nCode and data are available from the author on request. This work began as a course project for QM 590 (Reinforcement Learning and Large Language Models) at Purdue University.",
+    "doi": "10.5281/zenodo.25110781",
+    "date": "2026-12-12",
+    "pdf": "https://zenodo.org/records/25110781/files/Judge_Protects_the_Money_preprint.pdf?download=1",
+    "md5": "f6e2b0dbb48317123dcf41e542781bee",
+    "topic": "AI governance",
+    "summary": "A simulated freelance market tests how evidence, reputation and penalties shape dispute outcomes."
+  },
+  {
+    "slug": "language",
+    "title": "How Agents Learn Private Languages in Signaling Games",
+    "abstract": "Cooperative agents can assign meanings to arbitrary symbols from reward feedback, but local coordination can conceal weak generalization. We report exploratory signaling experiments that distinguish learning a vocabulary, understanding withheld combinations, and transferring conventions to new partners. In a two-field game, 23 of 50 flexible senders acquired a consistent symbol mapping and field order. Their trained receivers decoded all 450 familiar trials and 67 of 150 withheld trials. Restricting input connections in a three-field game raised exact-reward held-out accuracy from 13.6% to 30.8%, while familiar accuracy fell. In populations of 100 agents, increasing the number of training partners from one to 40 raised accuracy with new partners inside a population from 1.81% to 82.07% on familiar instructions. Accuracy on new combinations remained 23.44%, and familiar-instruction accuracy across independently trained populations was 1.76%. A matched-degree follow-up increased familiar decoding with new partners from 1.75% to 25.42% when a local schedule became connected, while accuracy with trained partners fell. These results separate local convention learning from generalization and interoperability.",
+    "doi": "10.5281/zenodo.25174346",
+    "date": "2026-12-14",
+    "pdf": "https://zenodo.org/records/25174346/files/Agent0-Language-Preprint-Formatted.pdf?download=1",
+    "md5": "86304a26f3f1c415f5f52e33fe98c5c6",
+    "topic": "Agent communication",
+    "summary": "Agents decoded all 450 familiar trials, but only 67 of 150 new combinations."
+  }
+]

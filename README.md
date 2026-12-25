@@ -1,8 +1,20 @@
-# agent0
+# Agent0
 
-**A command language for shared agent memory and task coordination.**
+Agent0 studies how agents share memory, learn a common language, and check each other’s work. The core is a local SQLite runtime called POOL.
 
 Start with an empty storage pool. One agent records an observation, extracts the part another agent needs, and posts a task. A second agent can pick up the work in a fresh session with no access to the first agent’s conversation.
+
+## Explore the research
+
+| Question | Code and evidence | Preprint |
+| --- | --- | --- |
+| How do agents agree on meaning? | [Shared signals](lab0/) · [Action signals](lab1/) · [Encoding costs](lab2/) · [Generalization](lab3/) · [Community contact](lab4/) | [Private languages](https://doi.org/10.5281/zenodo.25174346) |
+| When does a reusable plan save work? | [Dictionary](lab5/) · [Updates](lab6/) · [Agent handoffs](lab7/) · [Context selection](lab8/) · [Memory retrieval](lab9/) · [Plan reuse](research/reusable-plans/) | [Reusable workflows](https://doi.org/10.5281/zenodo.25174362) |
+| How well do judges resolve simulated escrow disputes? | [Agent Judges · offline evaluation](research/agent-judges/) | [Escrow judges](https://doi.org/10.5281/zenodo.25110781) |
+
+The language labs and POOL share code. Agent Judges is a separate study with an offline results checker. Run it with `python3 research/agent-judges/verify.py`. It requires no API keys.
+
+[Paper catalog, citations and project history](research/papers/)
 
 ## Research on reusable workflows
 
